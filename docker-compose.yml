@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SQL_USER:-vericheque}
+      POSTGRES_PASSWORD: ${SQL_PASSWORD:-change_me_local}
+      POSTGRES_DB: ${SQL_DB_NAME:-vericheque_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      SQL_HOST: postgres
+      SQL_USER: ${SQL_USER:-vericheque}
+      SQL_PASSWORD: ${SQL_PASSWORD:-change_me_local}
+      SQL_DB_NAME: ${SQL_DB_NAME:-vericheque_db}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+    volumes:
+      - ./data:/app/data
+      - ./demo_samples:/app/demo_samples
+
+volumes:
+  pg_data:

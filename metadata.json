@@ -1,0 +1,6 @@
+{
+  "name": "VeriCheque Enterprise",
+  "description": "Enterprise AI cheque fraud detection platform with multimodal Gemini Vision forensics, red bounding-box discrepancy overlays, duplicate perceptual hashing, and human-in-the-loop review workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
